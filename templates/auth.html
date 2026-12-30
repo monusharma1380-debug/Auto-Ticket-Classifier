@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<form method="post" class="card narrow"><h2>{{ "Create account" if new else "Sign in" }}</h2>
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Email<input type="email" name="email" required></label>
+<label>Password<input type="password" name="password" minlength="8" required></label>
+<button>{{ "Sign up" if new else "Sign in" }}</button></form>{% endblock %}

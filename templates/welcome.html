@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<section class="hero"><h1>Classify and route support tickets in seconds.</h1>
+<p>Upload a CSV, XLSX or JSON file. Each ticket gets a predicted category, priority level and team.</p>
+<a class="button" href="/signup">Get started →</a><p class="muted">Up to 4 MB and 2,000 rows. Predictions can be wrong, so review important tickets.</p></section>
+<div class="grid three">{% for t, d in [("Upload a batch","Add a file with ticket text and optional IDs."),("Predict","See category, priority and team for every ticket."),("Inspect","Explore dashboards, filter results and export CSV.")] %}<div class="card"><h3>{{ t }}</h3><p class="muted">{{ d }}</p></div>{% endfor %}</div>{% endblock %}

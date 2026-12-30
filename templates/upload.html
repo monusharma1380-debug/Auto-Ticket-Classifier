@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<form method="post" enctype="multipart/form-data" class="card narrow" onsubmit="this.querySelector('button').textContent='Analyzing…'">
+<h2>New analysis</h2><p class="muted">CSV, XLSX or JSON. Up to 4 MB and 2,000 rows.</p>
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input class="drop" type="file" name="file" accept=".csv,.xlsx,.json" required><button>Analyze</button></form>{% endblock %}

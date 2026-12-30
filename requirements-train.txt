@@ -1,0 +1,4 @@
+-r requirements.txt
+kagglehub==1.0.2
+colorama==0.4.6
+pytest

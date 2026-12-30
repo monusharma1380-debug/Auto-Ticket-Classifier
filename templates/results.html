@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}<h2>Results</h2><p class="muted">{{ a.filename }} · {{ a.tickets|length }} tickets</p>
+<div class="bar"><input id="q" placeholder="Search tickets or team"><select id="p"><option value="">All priorities</option><option>high</option><option>medium</option><option>low</option></select><a class="button" href="/export/{{ a.id }}">Export CSV</a></div>
+<div class="card scroll"><table><thead><tr><th>ID</th><th>Ticket</th><th>Category</th><th>Priority</th><th>Team</th></tr></thead><tbody>
+{% for t in a.tickets %}<tr data-p="{{ t.priority }}"><td>{{ t.external_id }}</td><td>{{ t.text }}</td><td>{{ t.category }}</td><td><span class="badge {{ t.priority }}">{{ t.priority }}</span></td><td>{{ t.route_to }}</td></tr>{% endfor %}
+</tbody></table></div><div class="bar"><button class="ghost" id="prev">Previous</button><span id="info"></span><button class="ghost" id="next">Next</button></div>
+<script>const rows=[...document.querySelectorAll("tbody tr")],q=document.getElementById("q"),p=document.getElementById("p");let page=0;
+function show(){const m=rows.filter(r=>r.textContent.toLowerCase().includes(q.value.toLowerCase())&&(!p.value||r.dataset.p===p.value));
+const last=Math.max(0,Math.ceil(m.length/25)-1);page=Math.min(Math.max(page,0),last);rows.forEach(r=>r.hidden=true);m.slice(page*25,page*25+25).forEach(r=>r.hidden=false);
+document.getElementById("info").textContent=`${m.length} tickets · page ${page+1} of ${last+1}`;}
+q.oninput=p.onchange=()=>{page=0;show()};document.getElementById("prev").onclick=()=>{page--;show()};document.getElementById("next").onclick=()=>{page++;show()};show();</script>{% endblock %}

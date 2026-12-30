@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<h2>Overview</h2>
+<p>{{ a.filename }} · <a href="/results/{{ a.id }}">View tickets</a></p>
+<p class="muted">{{ a.created.strftime("%d %b %Y, %H:%M") }} UTC · {{ a.skipped }} empty rows skipped</p>
+<div class="grid four">{% for k, v in stats.items() %}<div class="card"><small>{{ k }}</small><strong>{{ v }}</strong></div>{% endfor %}</div>
+<div class="grid">{% for kind, title in [("priority","Priority split"),("category","Tickets by category"),("heatmap","Category × priority"),("team","Team workload")] %}
+<figure class="card"><figcaption>{{ title }}</figcaption><img src="/chart/{{ a.id }}/{{ kind }}.svg" alt="{{ title }}"></figure>{% endfor %}</div>
+{% endblock %}
