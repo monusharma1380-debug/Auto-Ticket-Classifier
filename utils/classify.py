@@ -1,12 +1,13 @@
-import joblib
 from pathlib import Path
 
-MODEL_DIR = Path(__file__).resolve().parent.parent
+import joblib
 
-catergory_model = joblib.load(MODEL_DIR / "Category_model.pkl")
-category_vect = joblib.load(MODEL_DIR / "Category_vectorizer.pkl")
-priority_model = joblib.load(MODEL_DIR / "Priority_model.pkl")
-priority_vec = joblib.load(MODEL_DIR / "Priority_vectorizer.pkl")
+ROOT = Path(__file__).resolve().parent.parent
+
+catergory_model = joblib.load(ROOT / "Category_model.pkl")
+category_vect = joblib.load(ROOT / "Category_vectorizer.pkl")
+priority_model = joblib.load(ROOT / "Priority_model.pkl")
+priority_vec = joblib.load(ROOT / "Priority_vectorizer.pkl")
 
 ROUTE_MAP = {
     "Billing and Payments": "Finance Team",

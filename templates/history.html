@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h2>History</h2>
+{% for h in items %}<div class="card bar"><div class="grow"><a href="/dashboard/{{ h.id }}">{{ h.filename }}</a><br><small>{{ h.created.strftime("%d %b %Y, %H:%M") }} UTC</small></div><a href="/results/{{ h.id }}">Tickets</a>
+<form method="post" action="/delete/{{ h.id }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="ghost">Delete</button></form></div>
+{% else %}<div class="card">No analyses yet. <a href="/upload">Upload a file</a>.</div>{% endfor %}{% endblock %}

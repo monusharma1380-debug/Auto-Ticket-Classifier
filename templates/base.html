@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ app_name }}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Red+Hat+Text:wght@600&display=swap"><link rel="stylesheet" href="/static/style.css"></head>
+<body class="{{ 'app' if current_user.is_authenticated and request.endpoint != 'welcome' }}">
+<nav><a class="logo" href="/">◆ {{ app_name }}</a>
+{% if current_user.is_authenticated %}{% for url, label in [("/dashboard","Overview"),("/upload","New analysis"),("/results","Results"),("/history","History")] %}<a href="{{ url }}" class="{{ 'on' if request.path.startswith(url) }}">{{ label }}</a>{% endfor %}
+<form method="post" action="/signout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="ghost">Sign out</button></form>
+{% else %}<a href="/signin">Sign in</a><a class="button" href="/signup">Get started</a>{% endif %}</nav>
+<main>{% for m in get_flashed_messages() %}<p class="flash" role="alert">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}</main></body></html>

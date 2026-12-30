@@ -1,3 +1,4 @@
+. 
 # Support Ticket Auto-Classifier
 
 This is a project I built to learn how to apply machine learning to a real,
@@ -21,8 +22,6 @@ copying code I didn't understand.
 - Suggests which team the ticket should be routed to
 - Shows the results in a simple dashboard (table + summary counts)
 - Has a separate welcome page before the main tool
-- Skips rows with empty ticket text and reports how many were skipped
-- Rejects a file that is over 4 MB, has more than 2,000 rows, or cannot be read
 
 ## Tech stack
 
@@ -68,12 +67,13 @@ provided in the dataset.
 ## Project structure
 
 ```
+Ticket_classifer/
 ├── app.py                     Flask app (routes)
 ├── main.py                    Training script (loads data, trains, saves models)
-├── Category_model.pkl
-├── Category_vectorizer.pkl
-├── Priority_model.pkl
-├── Priority_vectorizer.pkl
+├── category_model.pkl
+├── category_vectorizer.pkl
+├── priority_model.pkl
+├── priority_vectorizer.pkl
 ├── utils/
 │   └── classify.py            Loads saved models, runs predictions
 ├── templates/
@@ -83,8 +83,7 @@ provided in the dataset.
 │   ├── welcome.css
 │   ├── style.css
 │   └── script.js
-├── requirements.txt           Packages needed to run the app and tests
-└── requirements-train.txt     Training-only packages (installs requirements.txt too)
+└── requirements.txt
 ```
 
 ## Running it locally
@@ -97,24 +96,8 @@ python app.py
 Then open `http://127.0.0.1:5000` in a browser. The welcome page has a
 "Get Started" button that goes to the actual tool.
 
-The upload needs a text column named `query`, `text`, `ticket`, `description`,
-`message`, or `body`. An `id` column is optional. Empty text rows are skipped.
-Files larger than 4 MB or longer than 2,000 rows are rejected.
-
-To retrain the model yourself, install the training packages and run `main.py`
-(it downloads the dataset via kagglehub, so a Kaggle account with an API token
-set up is needed):
-
-```
-pip install -r requirements-train.txt
-python main.py
-```
-
-## Tests
-
-```
-pytest
-```
+To retrain the model yourself, run `main.py` (it downloads the dataset via
+kagglehub, so a Kaggle account with an API token set up is needed).
 
 ## What I'd improve next
 
